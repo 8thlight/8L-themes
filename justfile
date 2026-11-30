@@ -2,7 +2,7 @@ default:
     @just --list
 
 # Symlink all available application themes.
-link: link-kitty link-nvim link-jetbrains link-claude link-claude-powerline link-codex-cli
+link: link-kitty link-ghostty link-nvim link-jetbrains link-claude link-claude-powerline link-codex-cli
 
 # Install Claude Code interface themes. Select one with /theme.
 link-claude:
@@ -47,6 +47,26 @@ link-kitty:
     mkdir -p "$target_dir"
 
     for theme in extras/kitty/*.conf; do
+      target="$target_dir/$(basename "$theme")"
+
+      if [[ -e "$target" && ! -L "$target" ]]; then
+        echo "Refusing to replace non-symlink: $target" >&2
+        exit 1
+      fi
+
+      ln -sfn "$PWD/$theme" "$target"
+      echo "Linked $target -> $PWD/$theme"
+    done
+
+# Symlink every Ghostty theme into Ghostty's user themes directory. Rex imports these files.
+link-ghostty:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    target_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"
+    mkdir -p "$target_dir"
+
+    for theme in extras/ghostty/8th-Light-*; do
       target="$target_dir/$(basename "$theme")"
 
       if [[ -e "$target" && ! -L "$target" ]]; then
@@ -155,7 +175,7 @@ link-jetbrains: _build-jetbrains
     done
 
 # Remove all of this repository's application theme symlinks.
-unlink: unlink-kitty unlink-nvim unlink-jetbrains unlink-claude unlink-claude-powerline unlink-codex-cli
+unlink: unlink-kitty unlink-ghostty unlink-nvim unlink-jetbrains unlink-claude unlink-claude-powerline unlink-codex-cli
 
 # Remove only this checkout's Claude theme links.
 unlink-claude:
@@ -181,6 +201,24 @@ unlink-kitty:
 
       source="$(readlink "$target")"
       if [[ "$source" == "$PWD/extras/kitty/"* ]]; then
+        rm "$target"
+        echo "Removed $target"
+      fi
+    done
+
+# Remove this repository's theme symlinks from Ghostty's user themes directory.
+unlink-ghostty:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    shopt -s nullglob
+
+    target_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"
+
+    for target in "$target_dir"/8th-Light-*; do
+      [[ -L "$target" ]] || continue
+
+      source="$(readlink "$target")"
+      if [[ "$source" == "$PWD/extras/ghostty/"* ]]; then
         rm "$target"
         echo "Removed $target"
       fi
@@ -265,6 +303,7 @@ check:
       lower="$(tr '[:upper:]' '[:lower:]' <<<"$variant")"
       for file in \
         "extras/kitty/8th-Light-$variant.conf" \
+        "extras/ghostty/8th-Light-$variant" \
         "colors/8th-Light-$variant.lua" \
         "extras/jetbrains/schemes/8th-Light-$variant.xml" \
         "extras/jetbrains/themes/8th-Light-$variant.theme.json" \

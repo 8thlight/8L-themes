@@ -1,0 +1,25 @@
+# 8th Light — Mid Gray
+# Generated from extras/kitty. Import into Rex with Settings > Themes > Import Theme.
+
+palette = 0=#000000
+palette = 1=#F32735
+palette = 2=#93D500
+palette = 3=#FFD100
+palette = 4=#004987
+palette = 5=#A81B8D
+palette = 6=#0071CE
+palette = 7=#3C3C3C
+palette = 8=#A6A6A6
+palette = 9=#FF8300
+palette = 10=#93D500
+palette = 11=#FFD100
+palette = 12=#0000FF
+palette = 13=#5938FF
+palette = 14=#0071CE
+palette = 15=#141414
+background = #808080
+foreground = #000000
+cursor-color = #000000
+cursor-text = #FFFFFF
+selection-background = #004987
+selection-foreground = #FFFFFF

@@ -65,6 +65,7 @@ Each application installs on its own, so use only the ones you need.
 | Application | Simplest install | Needs a clone |
 | --- | --- | --- |
 | Kitty | Download one `.conf` file | No |
+| Rex and Ghostty | Import or download one Ghostty theme file | No |
 | Neovim and Neovide | Add the plugin with lazy.nvim | No |
 | JetBrains IDEs | Download the plugin from the [latest release](https://github.com/8thlight/8L-themes/releases/latest) | No |
 | Claude Code | Download a theme JSON into `~/.claude/themes/` | No |
@@ -93,6 +94,30 @@ include themes/8th-Light-Charcoal.conf
 Reload the configuration with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F5</kbd>
 (<kbd>Cmd</kbd>+<kbd>Ctrl</kbd>+<kbd>,</kbd> on macOS), or restart Kitty. The
 available names are listed under [Variants](#variants).
+
+### Rex and Ghostty
+
+[Rex](https://www.superlogical.com/rex) imports Ghostty palettes. Download a
+variant:
+
+```sh
+theme=8th-Light-Charcoal
+curl -fsSL -o ~/Downloads/$theme \
+  https://raw.githubusercontent.com/8thlight/8L-themes/main/extras/ghostty/$theme
+```
+
+In Rex, open **Settings > Themes > Import Theme** and select the file. Then
+choose it under **Settings > Themes > Dark Mode** or **Light Mode**. Rex keeps
+its own copy, so import again after an update.
+
+The same file is a Ghostty theme. Save it in `~/.config/ghostty/themes/` and set
+`theme = 8th-Light-Charcoal` in the Ghostty config. From a clone,
+`just link-ghostty` links all eight variants there. Linking does not add them
+to Rex; import each one you want. Rex's Import Theme dialog opens in that
+folder, so no download is needed.
+
+These files are generated from the Kitty themes and carry the same ANSI,
+background, foreground, cursor, and selection colors.
 
 ### Neovim and Neovide
 
@@ -308,7 +333,7 @@ direnv allow
 just link
 ```
 
-`just link` installs the Kitty, Neovim, JetBrains, Claude Code, Claude Powerline,
+`just link` installs the Kitty, Ghostty, Neovim, JetBrains, Claude Code, Claude Powerline,
 and Codex CLI files. JetBrains must have an existing configuration directory.
 Use the individual `just link-<application>` recipes if you only need some of
 them. The Codex app uses its Appearance importer separately. Run `just --list`
@@ -468,6 +493,7 @@ bright magenta. The website's blue-255 is used for bright blue.
 
 - [`colors/`](colors/) and [`lua/`](lua/): the Neovim plugin.
 - [`extras/kitty/`](extras/kitty/): Kitty themes.
+- [`extras/ghostty/`](extras/ghostty/): Ghostty themes, also imported by Rex. Generated from the Kitty themes.
 - [`extras/jetbrains/`](extras/jetbrains/): the JetBrains theme plugin.
 - [`extras/claude/`](extras/claude/): native Claude Code interface themes.
 - [`extras/claude-powerline/`](extras/claude-powerline/): Claude Powerline presets.

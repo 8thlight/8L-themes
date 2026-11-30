@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate agent integrations from the existing Neovim palette and variants."""
+"""Generate agent and Ghostty/Rex themes from the Neovim palette, variants, and Kitty themes."""
 
 import argparse
 import json
@@ -173,6 +173,19 @@ def codex_app(p, v):
         "surface": v["background"]}, "variant": "light" if v["light"] else "dark"}
 
 
+def ghostty(name):
+    """Ghostty theme from the Kitty theme, which owns the terminal colors. Rex imports this format."""
+    kitty = dict(re.findall(r'^(\w+)\s+(#[0-9A-F]{6})$', (ROOT / "extras/kitty" / (name + ".conf")).read_text(), re.M))
+    lines = ["# 8th Light — " + name.removeprefix("8th-Light-").replace("-", " "),
+             "# Generated from extras/kitty. Import into Rex with Settings > Themes > Import Theme.", ""]
+    lines += [f"palette = {i}={kitty[f'color{i}']}" for i in range(16)]
+    lines += [f"{key} = {kitty[source]}" for key, source in (
+        ("background", "background"), ("foreground", "foreground"),
+        ("cursor-color", "cursor"), ("cursor-text", "cursor_text_color"),
+        ("selection-background", "selection_background"), ("selection-foreground", "selection_foreground"))]
+    return ("\n".join(lines) + "\n").encode()
+
+
 def outputs():
     p, variants = load_palette()
     for v in variants:
@@ -183,6 +196,7 @@ def outputs():
         yield ROOT / "extras/codex-cli" / (name + ".tmTheme"), plistlib.dumps(codex_cli(p, v), sort_keys=False)
         share = "codex-theme-v1:" + json.dumps(codex_app(p, v), separators=(",", ":")) + "\n"
         yield ROOT / "extras/codex-app" / (name + ".codex-theme"), share.encode()
+        yield ROOT / "extras/ghostty" / name, ghostty(name)
 
 
 def main():
