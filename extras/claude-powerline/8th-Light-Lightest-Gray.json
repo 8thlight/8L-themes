@@ -2,7 +2,35 @@
   "theme": "custom",
   "display": {
     "style": "powerline",
-    "colorCompatibility": "truecolor"
+    "colorCompatibility": "truecolor",
+    "widthReserve": 2,
+    "lines": [
+      {
+        "segments": {
+          "directory": {
+            "enabled": true,
+            "style": "basename"
+          },
+          "git": {
+            "enabled": true,
+            "showWorktree": true
+          },
+          "model": {
+            "enabled": true
+          },
+          "session": {
+            "enabled": true,
+            "type": "tokens"
+          },
+          "today": {
+            "enabled": true
+          },
+          "context": {
+            "enabled": true
+          }
+        }
+      }
+    ]
   },
   "colors": {
     "custom": {

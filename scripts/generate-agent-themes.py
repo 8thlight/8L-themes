@@ -127,8 +127,17 @@ def powerline(p, v):
         "agent": pair(p["indigo"], p["white"]), "thinking": pair(surface, p["indigo"]),
         "cacheTimer": pair(alt, p["green"]), "outputStyle": pair(surface, p["cyan"]),
     }
-    return {"theme": "custom", "display": {"style": "powerline", "colorCompatibility": "truecolor"},
-            "colors": {"custom": colors}}
+    segments = {
+        "directory": {"enabled": True, "style": "basename"},
+        "git": {"enabled": True, "showWorktree": True},
+        "model": {"enabled": True},
+        "session": {"enabled": True, "type": "tokens"},
+        "today": {"enabled": True},
+        "context": {"enabled": True},
+    }
+    display = {"style": "powerline", "colorCompatibility": "truecolor",
+               "widthReserve": 2, "lines": [{"segments": segments}]}
+    return {"theme": "custom", "display": display, "colors": {"custom": colors}}
 
 
 def codex_cli(p, v):
